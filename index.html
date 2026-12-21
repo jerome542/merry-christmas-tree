@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas · 我们的圣诞树</title>
+    <meta name="description" content="一棵挂着我们照片的手势控制 3D 粒子圣诞树，挥手就能聚成树、散成星云、放大照片。">
+    <meta name="theme-color" content="#050d1a">
+
+    <!-- 分享到社交平台时的预览卡片 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Merry Christmas · 我们的圣诞树">
+    <meta property="og:description" content="一棵挂着我们照片的手势控制 3D 粒子圣诞树，挥手就能聚成树、散成星云、放大照片。">
+    <meta property="og:url" content="https://jerome542.github.io/merry-christmas-tree/">
+    <meta property="og:image" content="https://jerome542.github.io/merry-christmas-tree/assets/og-image.jpg">
+    <meta property="og:image:width" content="1424">
+    <meta property="og:image:height" content="768">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+            "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/+esm"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text">Loading Memories</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div id="christmas-frame" aria-hidden="true">
+        <img class="garland garland-tl" src="assets/decor/pine-mist.svg" alt="" draggable="false">
+        <img class="garland garland-tr" src="assets/decor/pine-mist.svg" alt="" draggable="false">
+        <img class="garland garland-bl" src="assets/decor/pine-mist-bottom.svg" alt="" draggable="false">
+        <img class="garland garland-br" src="assets/decor/pine-mist-bottom.svg" alt="" draggable="false">
+
+        <div class="string-lights" id="string-lights"></div>
+
+        <span class="mist-bokeh white b1"></span>
+        <span class="mist-bokeh amber b2"></span>
+        <span class="mist-bokeh gold b3"></span>
+        <span class="mist-bokeh white b4"></span>
+        <span class="mist-bokeh amber b5"></span>
+        <span class="mist-bokeh red b6"></span>
+        <span class="mist-bokeh gold b7"></span>
+        <span class="mist-bokeh white b8"></span>
+        <span class="mist-bokeh amber b9"></span>
+        <span class="mist-bokeh gold b10"></span>
+        <span class="mist-bokeh red b11"></span>
+        <span class="mist-bokeh white b12"></span>
+        <span class="mist-bokeh amber b13"></span>
+        <span class="mist-bokeh gold b14"></span>
+
+        <span class="hanging-ornament ho1"><span class="ornament-ball red"></span></span>
+        <span class="hanging-ornament ho2"><span class="ornament-ball gold"></span></span>
+        <span class="hanging-ornament ho3"><span class="ornament-ball gold"></span></span>
+        <span class="hanging-ornament ho4"><span class="ornament-ball red"></span></span>
+
+        <span class="frame-star fs1"></span>
+        <span class="frame-star fs2"></span>
+        <span class="frame-star fs3"></span>
+        <span class="frame-star fs4"></span>
+        <span class="frame-star fs5"></span>
+        <span class="frame-star fs6"></span>
+        <span class="frame-star fs7"></span>
+        <span class="frame-star fs8"></span>
+    </div>
+
+    <div id="ui-layer">
+        <h1>Merry Christmas</h1>
+
+        <div class="controls-wrapper">
+            <div class="btn-group">
+                <button class="upload-btn" id="save-btn" type="button">Save Image</button>
+                <button class="upload-btn" id="help-btn" type="button">Controls</button>
+            </div>
+            <p class="hint-text">
+                <span class="hint-mobile">单指拖动旋转 · 双指缩放</span>
+                <span class="hint-desktop">拖拽旋转 · 滚轮缩放<br>H 隐藏界面 · T 聚成树 · S 散开 · D 调试</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- 首次进入的引导：不讲清楚要做什么手势，用户开了摄像头也只会发愣 -->
+    <div id="onboarding" hidden>
+        <div class="onboarding-card">
+            <h2>用手势控制这棵树</h2>
+            <ul class="gesture-list">
+                <li>
+                    <span class="gesture-emoji">✊</span>
+                    <strong>握拳</strong>
+                    <span>粒子聚合成圣诞树，照片收进树里</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🖐️</span>
+                    <strong>张开手掌</strong>
+                    <span>炸裂成星云，照片散开出现；左右移动手掌转动视角</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🤏</span>
+                    <strong>捏合手指</strong>
+                    <span>居中放大一张照片，再次捏合切换下一张</span>
+                </li>
+            </ul>
+            <p class="onboarding-note">
+                没有摄像头也能看：拖动旋转、双指或滚轮缩放；桌面端按 <kbd>T</kbd> / <kbd>S</kbd> 切换形态。
+            </p>
+            <button class="upload-btn onboarding-start" id="onboarding-close" type="button">开始</button>
+        </div>
+    </div>
+
+    <div id="webcam-wrapper">
+        <video id="webcam" autoplay playsinline muted></video>
+        <div id="debug-info">—</div>
+        <div id="status-info">Initializing…</div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
