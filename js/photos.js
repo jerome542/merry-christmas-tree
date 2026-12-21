@@ -66,19 +66,29 @@ export async function loadInitialPhotos() {
 }
 
 async function ensureCaptionFont() {
-    if (!document.fonts || typeof FontFace === 'undefined') return;
-    try {
-        const response = await fetch('./assets/fonts/GreatVibes-Regular.ttf.b64', { cache: 'force-cache' });
-        if (!response.ok) return;
-        const base64 = (await response.text()).trim();
-        const binary = atob(base64);
-        const bytes = new Uint8Array(binary.length);
-        for (let index = 0; index < binary.length; index++) {
-            bytes[index] = binary.charCodeAt(index);
+    if (!document.fonts) return;
+    if (typeof FontFace !== 'undefined') {
+        try {
+            const response = await fetch('./assets/fonts/GreatVibes-Regular.ttf.b64', { cache: 'force-cache' });
+            if (response.ok) {
+                const base64 = (await response.text()).trim();
+                const binary = atob(base64);
+                const bytes = new Uint8Array(binary.length);
+                for (let index = 0; index < binary.length; index++) {
+                    bytes[index] = binary.charCodeAt(index);
+                }
+                const face = new FontFace('Great Vibes', bytes.buffer);
+                await face.load();
+                document.fonts.add(face);
+                await document.fonts.ready;
+                return;
+            }
+        } catch {
+            // 本地字体不可用时，继续尝试在线字体。
         }
-        const face = new FontFace('Great Vibes', bytes.buffer);
-        await face.load();
-        document.fonts.add(face);
+    }
+    try {
+        await document.fonts.load('400 128px "Great Vibes"');
         await document.fonts.ready;
     } catch {
         // 字体加载失败时退回系统连笔字体，照片与页面仍可正常显示。
