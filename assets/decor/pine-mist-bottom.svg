@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none">
+  <defs>
+    <linearGradient id="needleMistB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17363c"/>
+      <stop offset=".5" stop-color="#0e2933"/>
+      <stop offset="1" stop-color="#071a25"/>
+    </linearGradient>
+    <linearGradient id="needleRimB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#425d57"/>
+      <stop offset=".5" stop-color="#23433f"/>
+      <stop offset="1" stop-color="#0f2a31"/>
+    </linearGradient>
+    <linearGradient id="needleWarmB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6f674c"/>
+      <stop offset=".5" stop-color="#3d473e"/>
+      <stop offset="1" stop-color="#162c30"/>
+    </linearGradient>
+    <path id="needleMB" d="M0 0C18-6 42-9 66 0C43 9 19 8 0 4Z"/>
+    <g id="sprigMB">
+      <path d="M0 0Q48-9 104-8" stroke="#263832" stroke-width="3.2" stroke-linecap="round" opacity=".7"/>
+      <use href="#needleMB" fill="url(#needleMistB)" transform="translate(5 0) rotate(-35) scale(.98)"/>
+      <use href="#needleMB" fill="url(#needleMistB)" transform="translate(12 0) rotate(26) scale(1.06)"/>
+      <use href="#needleMB" fill="url(#needleRimB)" transform="translate(22 -2) rotate(-42) scale(1.02)"/>
+      <use href="#needleMB" fill="url(#needleMistB)" transform="translate(27 -1) rotate(19) scale(1.05)"/>
+      <use href="#needleMB" fill="url(#needleMistB)" transform="translate(40 -3) rotate(-38) scale(1)"/>
+      <use href="#needleMB" fill="url(#needleWarmB)" transform="translate(43 -2) rotate(28) scale(.97)"/>
+      <use href="#needleMB" fill="url(#needleMistB)" transform="translate(57 -4) rotate(-32) scale(.93)"/>
+      <use href="#needleMB" fill="url(#needleRimB)" transform="translate(59 -3) rotate(24) scale(.9)"/>
+      <use href="#needleMB" fill="url(#needleMistB)" transform="translate(73 -5) rotate(-27) scale(.87)"/>
+      <use href="#needleMB" fill="url(#needleWarmB)" transform="translate(75 -4) rotate(21) scale(.85)"/>
+      <use href="#needleMB" fill="url(#needleMistB)" transform="translate(89 -6) rotate(-17) scale(.76)"/>
+      <use href="#needleMB" fill="url(#needleRimB)" transform="translate(93 -7) rotate(8) scale(.7)"/>
+    </g>
+  </defs>
+
+  <g opacity=".9">
+    <use href="#sprigMB" transform="translate(-10 142) rotate(-4) scale(2.25)"/>
+    <use href="#sprigMB" transform="translate(56 166) rotate(-18) scale(1.82)"/>
+    <use href="#sprigMB" transform="translate(22 180) rotate(-55) scale(1.68)"/>
+    <use href="#sprigMB" transform="translate(146 145) rotate(-27) scale(1.52)"/>
+  </g>
+
+  <g opacity=".28">
+    <circle cx="98" cy="132" r="2.8" fill="#c4a463"/>
+    <circle cx="178" cy="126" r="2.3" fill="#ac8d55"/>
+    <circle cx="262" cy="131" r="2.2" fill="#b7975b"/>
+  </g>
+</svg>
