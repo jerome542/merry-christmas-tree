@@ -93,7 +93,8 @@ function updateRotation(dt) {
         STATE.rotation.y += (targetY - STATE.rotation.y) * 3.0 * dt;
         STATE.rotation.x += (targetX - STATE.rotation.x) * 3.0 * dt;
     } else if (!STATE.userControllingCamera) {
-        const spin = STATE.mode === 'TREE' ? 0.3 : 0.1;
+        // 聚焦时停住整体旋转，避免照片在局部坐标中追赶目标产生横向偏差。
+        const spin = STATE.mode === 'TREE' ? 0.3 : STATE.mode === 'SCATTER' ? 0.1 : 0;
         STATE.rotation.y += spin * dt;
         if (STATE.mode === 'TREE') {
             STATE.rotation.x += (0 - STATE.rotation.x) * 2.0 * dt;
